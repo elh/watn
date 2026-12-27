@@ -9,6 +9,16 @@ const firstMonth = monthNumber(timelineStart);
 const lastMonth = monthNumber(timelineEnd);
 const months = lastMonth - firstMonth;
 
+// A January end boundary belongs to the next year, outside the plotted range.
+export function timelineYears(start = timelineStart) {
+  const firstYear = Math.floor(monthNumber(start) / 12);
+  const lastYear = Math.floor((lastMonth - 1) / 12);
+  return Array.from(
+    { length: lastYear - firstYear + 1 },
+    (_, i) => firstYear + i,
+  );
+}
+
 function parseBoundary(value, end = false) {
   if (!/^\d{4}(?:-(?:0[1-9]|1[0-2]))?$/.test(value ?? "")) return null;
   return monthNumber(value) + (end ? (value.length === 4 ? 12 : 1) : 0);

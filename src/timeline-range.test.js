@@ -1,7 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import { timelineStart, timelineEnd } from "./data.js";
-import { monthNumber, readTimeRange, timeRangeUrl } from "./timeline-range.js";
-import { emptyFilters, viewUrl } from "./views.js";
+import {
+  monthNumber,
+  readTimeRange,
+  timelineYears,
+  timeRangeUrl,
+} from "./timeline-range.js";
+import { emptyFilters, updatedAt, viewUrl } from "./views.js";
 
 const base = "https://elh.github.io/watn/";
 const read = (query) => readTimeRange(new URL(`?${query}`, base));
@@ -10,6 +15,16 @@ const fraction = (date) =>
   (monthNumber(date) - monthNumber(timelineStart)) / monthCount;
 
 describe("time range permalinks", () => {
+  test("the update month is visible and the following month is excluded", () => {
+    const month = updatedAt.slice(0, 7);
+    const year = Number(month.slice(0, 4));
+    expect(monthNumber(timelineEnd)).toBe(monthNumber(month) + 1);
+    expect(read(`from=${month}`)).toEqual({ start: fraction(month), end: 1 });
+    expect(read(`from=${timelineEnd}`)).toBeNull();
+    expect(timelineYears().at(-1)).toBe(year);
+    expect(timelineYears(`${year}-01`)).toEqual([year]);
+  });
+
   test("a starting year includes January through the latest data", () => {
     expect(read("from=2023")).toEqual({ start: fraction("2023-01"), end: 1 });
     expect(read("from=2023&to=latest")).toEqual(read("from=2023"));

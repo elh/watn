@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- metadata:start -->
+    <title>Where are they now?</title>
+    <link rel="canonical" href="https://elh.github.io/watn/" />
+    <meta name="description" content="Explore AI leaders’ career timelines. 52 people tracked across AI labs, companies, and universities. Updated December 25, 2026." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Where are they now?" />
+    <meta property="og:title" content="Where are they now?" />
+    <meta property="og:description" content="Explore AI leaders’ career timelines. 52 people tracked across AI labs, companies, and universities. Updated December 25, 2026." />
+    <meta property="og:url" content="https://elh.github.io/watn/" />
+    <meta property="og:image" content="https://elh.github.io/watn/og/thinking-machines-founding-team.png?v=2026-12-25-cohort-windows" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="Career timeline preview: Thinking Machines Lab founding team" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Where are they now?" />
+    <meta name="twitter:description" content="Explore AI leaders’ career timelines. 52 people tracked across AI labs, companies, and universities. Updated December 25, 2026." />
+    <meta name="twitter:image" content="https://elh.github.io/watn/og/thinking-machines-founding-team.png?v=2026-12-25-cohort-windows" />
+    <meta name="twitter:image:alt" content="Career timeline preview: Thinking Machines Lab founding team" />
+    <!-- metadata:end -->
+    <style>:root {
+  font-family: "Google Sans", Arial, Helvetica, sans-serif;
+  color: #f2f2ef;
+  background: #101112;
+  color-scheme: dark;
+  font-synthesis: none;
+  --muted: #a0a6ab;
+  --border: #303438;
+}
+
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+}
+button,
+select,
+input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+button,
+a,
+select,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 2px solid #c7d4dd;
+  outline-offset: 4px;
+}
+#app {
+  padding: 32px;
+}
+
+.page-header {
+  margin-bottom: 22px;
+}
+.heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.view-heading {
+  margin: 10px 0 9px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 400;
+}
+.view-heading.is-filtered {
+  color: #dfe3e5;
+  font-weight: 500;
+}
+.view-heading[hidden] + .page-meta {
+  margin-top: 10px;
+}
+.page-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.view-summary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 7px;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+#result-count {
+  color: #b7bdc1;
+}
+.meta-separator {
+  color: #70777e;
+}
+.copy-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 80px;
+  min-height: 34px;
+  padding: 7px 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+  transition: color 130ms ease;
+}
+.copy-link:hover {
+  color: #f2f2ef;
+}
+.copy-link:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.copy-fallback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.copy-fallback input {
+  flex: 1;
+  min-width: 150px;
+  padding: 8px;
+  color: #f2f2ef;
+  background: #17191b;
+  border: 1px solid #555e65;
+  border-radius: 4px;
+}
+
+.filter-toolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+.filters {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  align-items: start;
+  flex: 1;
+  max-width: 1000px;
+  gap: 18px;
+  min-width: 0;
+}
+.filter-control {
+  min-width: 0;
+}
+.filters label {
+  display: block;
+  margin-bottom: 7px;
+  color: #969ea5;
+  font-size: 11px;
+  line-height: 1.4;
+  transition: color 130ms ease;
+}
+.filter-input {
+  position: relative;
+  --filter-icon-color: #9da6ae;
+}
+.filter-icon {
+  display: block;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.filter-chevron {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  color: var(--filter-icon-color);
+}
+.filters select {
+  width: 100%;
+  min-width: 0;
+  height: 35px;
+  padding: 7px 30px 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: #a7aeb4;
+  background-color: #16181a;
+  appearance: none;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition:
+    color 130ms ease,
+    border-color 130ms ease,
+    background-color 130ms ease;
+}
+.filters select:hover {
+  border-color: #59616a;
+}
+.filters option {
+  color: #f2f2ef;
+  background: #1b1e21;
+}
+.filter-control.is-active label {
+  color: #e3e6e8;
+}
+.filter-control.is-active .filter-input {
+  --filter-icon-color: #c3cbd1;
+}
+.filter-control.is-active select {
+  color: #f2f2ef;
+  border-color: #77838d;
+  background-color: #20252a;
+  padding-right: 56px;
+}
+.filter-control.is-active .filter-chevron {
+  right: 34px;
+}
+.clear-filter {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  right: 1px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 0 4px 4px 0;
+  color: var(--filter-icon-color);
+  background: transparent;
+}
+.clear-filter:hover {
+  color: #fff;
+  background: #30383e;
+}
+.clear-filter:disabled {
+  visibility: hidden;
+}
+.text-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #b2bac0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.text-button:hover {
+  color: #fff;
+}
+.reset-filters {
+  min-height: 35px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.timeline-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  min-height: 16px;
+  margin-bottom: 7px;
+  color: #929ba3;
+  font-size: 11px;
+  flex-wrap: wrap;
+}
+.jump-latest,
+.reset-zoom {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.jump-latest:disabled {
+  color: #929ba3;
+}
+
+.timeline-scroll {
+  overflow-x: auto;
+  scrollbar-color: #565e65 #17191b;
+  scrollbar-width: thin;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
+  overflow-anchor: none;
+}
+.timeline {
+  --overview-width: 1120px;
+  width: 100%;
+  min-width: var(--overview-width);
+}
+.timeline-header,
+.person-row {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+}
+.timeline-header {
+  height: 28px;
+}
+.header-gutter,
+.person-name {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: #101112;
+  border-right: 1px solid #2a2e32;
+}
+.years,
+.track {
+  position: relative;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.timeline-scroll.is-panning,
+.timeline-scroll.is-panning * {
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.year-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #212427;
+}
+.year-label,
+.month-label {
+  width: auto;
+  background: none;
+  color: #969fa6;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  transform: translateX(7px);
+}
+.month-label {
+  display: none;
+  position: absolute;
+  top: 0;
+  color: #737d85;
+}
+.timeline[data-detail="quarters"] .quarter-label,
+.timeline[data-detail="months"] .month-label {
+  display: block;
+}
+.person-row {
+  min-height: calc(50px + (var(--lanes) - 1) * 22px);
+  border-top: 1px solid #272b2e;
+}
+.person-row:last-child {
+  border-bottom: 1px solid #272b2e;
+}
+.person-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 7px 18px 7px 0;
+}
+.person-name-primary {
+  max-width: 100%;
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 500;
+}
+.person-association {
+  max-width: 100%;
+  margin-top: 3px;
+  padding: 0;
+  border: 0;
+  color: #969fa6;
+  background: none;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: left;
+}
+.person-association:hover,
+.person-association[aria-pressed="true"] {
+  color: #d8dee2;
+}
+.person-association[aria-pressed="true"] {
+  text-decoration: underline;
+  text-decoration-color: #6f7c86;
+  text-underline-offset: 3px;
+}
+.track {
+  min-height: inherit;
+}
+.role {
+  position: absolute;
+  top: calc(18px + var(--lane) * 22px);
+  left: var(--start);
+  width: var(--span);
+  max-width: calc(100% - var(--start));
+  height: 19px;
+  overflow: clip;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 2px;
+  color: #fff;
+  background: var(--color);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 15px;
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: clip;
+  transition:
+    opacity 130ms ease,
+    box-shadow 130ms ease;
+}
+.role-label {
+  position: sticky;
+  left: 224px;
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow: hidden;
+}
+.role.is-selected {
+  box-shadow: inset 0 0 0 1px #ffffffa8;
+}
+.timeline.is-highlighting .role:not(.is-highlight) {
+  opacity: 0.5;
+}
+.role-compact {
+  padding-right: 2px;
+  padding-left: 2px;
+  font-size: 10px;
+}
+.empty-state {
+  padding: 48px 16px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.empty-state p {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+.empty-state .empty-description {
+  color: var(--muted);
+  font-size: 12px;
+}
+.empty-state button {
+  margin-top: 10px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 800px) {
+  .filters {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+  }
+  .filter-control[data-filter="cohort"] {
+    grid-column: 1 / -1;
+  }
+  .filter-toolbar {
+    align-items: flex-end;
+  }
+}
+
+@media (max-width: 640px) {
+  #app {
+    padding: 22px 16px;
+  }
+  .page-header {
+    margin-bottom: 22px;
+  }
+  .heading-row {
+    align-items: flex-start;
+    gap: 12px;
+  }
+  h1 {
+    font-size: 26px;
+  }
+  .copy-link {
+    min-width: 78px;
+  }
+  .copy-link svg {
+    width: 12px;
+    height: 12px;
+  }
+  .view-heading {
+    margin-top: 12px;
+    font-size: 15px;
+  }
+  .page-meta {
+    font-size: 10px;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .view-summary {
+    column-gap: 5px;
+  }
+  .filter-toolbar {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .filters {
+    gap: 12px;
+  }
+  .filters label {
+    font-size: 10px;
+    margin-bottom: 6px;
+  }
+  .filters select {
+    height: 38px;
+    padding-left: 8px;
+  }
+  .reset-filters {
+    min-height: 38px;
+  }
+  .timeline {
+    --overview-width: 1080px;
+  }
+  .timeline-header {
+    display: block;
+    height: 28px;
+  }
+  .header-gutter {
+    display: none;
+  }
+  .years {
+    height: 28px;
+  }
+  .person-row {
+    display: block;
+    min-height: 0;
+  }
+  .person-name {
+    width: calc(100vw - 32px);
+    min-height: 49px;
+    padding: 11px 0 8px;
+    border-right: 0;
+    justify-content: flex-start;
+  }
+  .person-association {
+    font-size: 11px;
+  }
+  .track {
+    min-height: calc(42px + (var(--lanes) - 1) * 22px);
+  }
+  .role {
+    top: calc(10px + var(--lane) * 22px);
+  }
+  .role-label {
+    left: 4px;
+  }
+}
+
+@media (max-width: 380px) {
+  h1 {
+    font-size: 23px;
+  }
+  .copy-link {
+    min-width: 78px;
+    gap: 5px;
+  }
+  .filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page-meta .meta-separator {
+    display: none;
+  }
+  .page-meta time {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+#toggle-rows{background:#24282b;color:#f6f6f6;border:1px solid #454b50;padding:9px 14px;white-space:nowrap;border-radius:6px;font-size:14px}
+#toggle-rows:hover{background:#363d41}
+#app{padding-bottom:18px}
+.view-summary{font-size:14px}
+details{margin:0 32px 40px;color:#c9cfd4;border-top:1px solid #353b40;line-height:1.55;font-size:16px}
+summary{cursor:pointer;padding:18px 0;color:#dce4eb;font-size:16px;font-weight:600}
+article{max-width:1020px} article h1{font-size:24px} article h2{font-size:19px;margin:28px 0 10px;color:#f2f2ef}
+article li{margin-bottom:10px} article a{color:#9ccaff} article strong{color:#f2f2ef}
+article table{width:100%;border-collapse:collapse} article th,article td{padding:12px 14px 12px 0;text-align:left;vertical-align:top;border-bottom:1px solid #343b40} article th:first-child{width:18%} article th:nth-child(2){width:32%}
+@media(max-width:720px){details{margin:0 16px 28px} article table,article tbody,article tr,article td{display:block}article thead{display:none}article td{border:0;padding:3px 0}article td:first-child{font-weight:600;color:#fff}article tr{padding:12px 0;border-bottom:1px solid #343b40} #toggle-rows{font-size:13px;padding:8px}}
+</style></head>
+  <body>
+    <main id="app"></main>
+  <details><summary>Changes and sources</summary><article><h1>Career timeline review, December 25, 2026</h1>
+<p>I checked all 52 people in the <a target="_blank" rel="noopener noreferrer" href="https://github.com/elh/watn/blob/39c70c5/docs/data-audit-2026-09-10.md">September 10 snapshot</a> for news through December 25. Six current affiliations changed in the dataset. One existing entry gained a team description. The roster and founding cohorts stay the same.</p>
+<h2>Newly reported since September 10</h2>
+<table>
+<thead>
+<tr><th>Person</th><th>Timeline change</th><th>Evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>Manuel Kroiss and Guodong Zhang</td><td>Add Epochal <strong>by November 2026</strong>. Kroiss is on the founding team and Zhang is co-founder and CEO.</td><td><a target="_blank" rel="noopener noreferrer" href="https://epochal.com/blog/introducing-epochal">Epochal’s November 24 announcement</a> names both, and <a target="_blank" rel="noopener noreferrer" href="https://www.turingtree.com/people/guodong-zhang">Zhang’s profile</a> identifies his role. <a target="_blank" rel="noopener noreferrer" href="https://www.crusoe.ai/resources/newsroom/crusoe-epochal-ai-partnership">Crusoe</a> dates the partnership to July. The company was already operating before the public launch. Individual start months remain uncertain.</td></tr>
+<tr><td>Zihang Dai</td><td>Add Epochal founding member in <strong>September 2026 (reported)</strong>.</td><td><a target="_blank" rel="noopener noreferrer" href="https://epochal.com/blog/introducing-epochal">Epochal</a> names Dai. <a target="_blank" rel="noopener noreferrer" href="https://www.turingtree.com/updates/zihang-dai-epochal-founding-member">Turing Tree</a> documents the September start on his profile. <a target="_blank" rel="noopener noreferrer" href="https://finance.yahoo.com/news/musk-ousts-more-xai-founders-162559829.html">Reuters</a> supports retaining the March xAI departure.</td></tr>
+<tr><td>Łukasz Kaiser</td><td>Show OpenAI from <strong>June 2021 to March 2026</strong>. Show his listed CNRS research appointment from October 2010 on a separate line.</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.turingtree.com/updates/lukasz-kaiser-left-openai">The December 22 report and December 23 update</a> cite his profile for the months and his public confirmation of the departure. <a target="_blank" rel="noopener noreferrer" href="https://eu.36kr.com/en/p/4126023126799110">36Kr</a> also identifies CNRS. The appointment can include leave. <a target="_blank" rel="noopener noreferrer" href="https://pathway.com/blog/pathway-strikes-a-500m-valuation">Pathway</a> describes an advisory role only.</td></tr>
+<tr><td>Andrew Tulloch</td><td>Add <strong>inference and performance</strong> to his Anthropic role. Retain the reported September start.</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.forbes.com.au/news/innovation/meta-ai-engineer-andrew-tulloch-joins-anthropic/">Forbes Australia, September 11</a> identified his team and anticipated start. <a target="_blank" rel="noopener noreferrer" href="https://tullo.ch/">His personal site</a> still lists Meta, so the start remains qualified.</td></tr>
+</tbody>
+</table>
+<h2>Earlier moves missing from the baseline</h2>
+<table>
+<thead>
+<tr><th>Person</th><th>Timeline change</th><th>Evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>Ross Nordeen</td><td>Add Anthropic, working on compute, in <strong>May 2026</strong>.</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.datacenterdynamics.com/en/news/xai-cofounder-ross-nordeen-joins-anthropic-to-focus-on-compute-following-colossus-lease-deal/">Data Center Dynamics, May 7</a> quotes his announcement. The <a target="_blank" rel="noopener noreferrer" href="https://techcrunch.com/2026/03/28/elon-musks-last-co-founder-reportedly-leaves-xai/">March departure report</a> supports the gap after xAI.</td></tr>
+<tr><td>Wojciech Zaremba</td><td>Split his OpenAI timeline in <strong>March 2026</strong> when he moved to the OpenAI Foundation as Head of AI Resilience.</td><td><a target="_blank" rel="noopener noreferrer" href="https://openai.com/index/update-on-the-openai-foundation/">OpenAI’s March 24 announcement</a> and the <a target="_blank" rel="noopener noreferrer" href="https://openaifoundation.org/about/team">Foundation’s leadership page</a> establish the change within OpenAI. He remains in the OpenAI founding cohort.</td></tr>
+</tbody>
+</table>
+<h2>Other checks</h2>
+<p>The search covered all ten cohorts. These are representative sources for the remaining entries. A search without a new report cannot establish continued employment.</p>
+<ul>
+<li><strong>OpenAI, Thinking Machines and Meta.</strong> <a target="_blank" rel="noopener noreferrer" href="https://www.gov.uk/government/news/pm-call-with-openai-ceo-sam-altman-8-december-2026">Sam Altman’s December 8 call</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.wired.com/story/mira-murati-talks-openai-intelligent-machines-and-artificial-movie/">Mira Murati’s December interview</a> and <a target="_blank" rel="noopener noreferrer" href="https://www.meta.com/about/leadership/alexandr-wang/">Meta’s leadership profile</a> support their existing affiliations. <a target="_blank" rel="noopener noreferrer" href="https://officechai.com/ai/andrej-karpathy-says-he-deleted-his-anthropic-joining-post-because-he-was-getting-botnet-like-spam-on-it/">Andrej Karpathy explained a deleted post</a>. It provides no evidence of a departure.</li>
+<li><strong>Anthropic and Mistral.</strong> <a target="_blank" rel="noopener noreferrer" href="https://www.anthropic.com/company/leadership">Anthropic’s leadership page</a> and <a target="_blank" rel="noopener noreferrer" href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm">prospectus</a> distinguish leadership and voting rights. <a target="_blank" rel="noopener noreferrer" href="https://thenextweb.com/news/ben-mann-anthropic-ipo-founder-llc">Ben Mann’s exclusion from the voting group</a> did not change his reported role. <a target="_blank" rel="noopener noreferrer" href="https://mistral.ai/about/">Mistral</a> lists all three founders.</li>
+<li><strong>DeepMind, FAIR and Transformer authors.</strong> Checked <a target="_blank" rel="noopener noreferrer" href="https://www.auckland.ac.nz/en/news/2026/12/11/google-deepmind-s-shane-legg-talks-ai-with-jack-tame.html">Shane Legg</a>, <a target="_blank" rel="noopener noreferrer" href="https://fortune.com/2026/12/08/microsoft-ai-mustafa-suleyman-trickle-down-economics-brainstorm-ai/">Mustafa Suleyman</a>, <a target="_blank" rel="noopener noreferrer" href="https://cds.nyu.edu/research-groups/">NYU’s CILVR group</a> and <a target="_blank" rel="noopener noreferrer" href="https://ai-dev.deeplearning.ai/speakers/yann-lecun">Yann LeCun</a>. The <a target="_blank" rel="noopener noreferrer" href="https://globalnews.ca/news/12205113/cohere-merger-german-ai-company/">Aleph Alpha merger</a> retained Cohere’s name. Aidan Gomez’s affiliation stays Cohere.</li>
+<li><strong>SSI and xAI.</strong> <a target="_blank" rel="noopener noreferrer" href="https://ssi.inc/updates">SSI</a> lists its leadership transition. <a target="_blank" rel="noopener noreferrer" href="https://www.axios.com/2026/01/12/meta-compute-ai-infrastructure">Daniel Gross’s Meta Compute responsibilities</a> predate this review and do not establish an end date for his existing lab affiliation. <a target="_blank" rel="noopener noreferrer" href="https://www.nitter.cf/kylekosic/status/2088299507255759025">Kyle Kosic’s August 14 announcement</a> supports the existing River AI date. <a target="_blank" rel="noopener noreferrer" href="https://integratedbio.com/company/">Integrated Bio</a> lists Tony Wu as a scientific advisor. Advisory appointments are excluded.</li>
+</ul>
+<p>The chart includes December. Its exclusive end, January 2027, only sets the right edge of the bars.</p>
+</article></details>
+<script>(()=>{var k=(q,J,K)=>Math.min(K,Math.max(J,q));function dq({zoom:q,nextZoom:J,scrollLeft:K,anchor:_,nextAnchor:$=_,baseWidth:Y,visibleWidth:G,minZoom:V=1,maxZoom:X=24}){let U=k(J,V,X),P=(K+_)*(U/q)-$;return{zoom:U,scrollLeft:k(P,0,Math.max(0,Y*U-G))}}function Hq({viewport:q,timeline:J,onChange:K,onPanStart:_,initialRange:$=null,totalMonths:Y}){let G=1,V=0,X=0,U=0,P,L,T,j=$,x=0,i=()=>K({zoom:G,trackWidth:V*G,range:j}),o=()=>({start:k(q.scrollLeft/(V*G),0,1),end:k((q.scrollLeft+U)/(V*G),0,1)}),g=(Q)=>k(Q-q.getBoundingClientRect().left-X,0,U),uq=()=>q.getBoundingClientRect().left+X+U/2;function jq(){G=j?U/(V*(j.end-j.start)):1,J.style.width=`${X+V*G}px`,q.scrollLeft=j?j.start*V*G:0,x=q.scrollLeft,i()}function Tq(){if(!q.clientWidth)return;X=J.querySelector(".header-gutter").getBoundingClientRect().width,U=q.clientWidth-X,V=Math.max(q.clientWidth,parseFloat(getComputedStyle(J).getPropertyValue("--overview-width")))-X,jq()}function u(Q,I,B){if(!V||P?.active)return;let Zq=dq({zoom:B?.zoom??G,nextZoom:Q,scrollLeft:B?.scrollLeft??q.scrollLeft,anchor:B?.anchor??g(I),nextAnchor:g(I),baseWidth:V,visibleWidth:U,minZoom:Math.min(1,U/V),maxZoom:Math.max(24,U/V*Y)});G=Zq.zoom,J.style.width=`${X+V*G}px`,q.scrollLeft=Zq.scrollLeft,x=q.scrollLeft,j=o(),i()}function r(Q){if(j=Q,V&&q.clientWidth)jq()}q.addEventListener("scroll",()=>{if(!V||!q.clientWidth||Math.abs(q.scrollLeft-x)<1)return;x=q.scrollLeft,j=o(),i()},{passive:!0}),q.addEventListener("wheel",(Q)=>{if(!Q.ctrlKey&&!Q.metaKey)return;if(Q.preventDefault(),L||T)return;let I=Q.deltaMode===1?16:Q.deltaMode===2?q.clientHeight:1,B=k(Q.deltaY*I,-300,300);u(G*Math.exp(-B*0.006),Q.clientX)},{passive:!1}),q.addEventListener("gesturestart",(Q)=>{Q.preventDefault(),L={zoom:G,scrollLeft:q.scrollLeft,anchor:g(Q.clientX)}},{passive:!1}),q.addEventListener("gesturechange",(Q)=>{if(Q.preventDefault(),L&&!T)u(L.zoom*Q.scale,Q.clientX,L)},{passive:!1}),q.addEventListener("gestureend",(Q)=>{Q.preventDefault(),L=void 0},{passive:!1});let Iq=(Q)=>({distance:Math.hypot(Q[1].clientX-Q[0].clientX,Q[1].clientY-Q[0].clientY),clientX:(Q[0].clientX+Q[1].clientX)/2});q.addEventListener("touchstart",(Q)=>{if(Q.touches.length!==2)return;Q.preventDefault();let{distance:I,clientX:B}=Iq(Q.touches);T={zoom:G,scrollLeft:q.scrollLeft,anchor:g(B),distance:Math.max(1,I)}},{passive:!1}),q.addEventListener("touchmove",(Q)=>{if(!T||Q.touches.length!==2)return;Q.preventDefault();let{distance:I,clientX:B}=Iq(Q.touches);u(T.zoom*I/T.distance,B,T)},{passive:!1});let Nq=()=>{T=void 0};q.addEventListener("touchend",Nq),q.addEventListener("touchcancel",Nq),q.addEventListener("pointerdown",(Q)=>{if(Q.pointerType==="touch"||Q.button!==0||!Q.isPrimary)return;if(!Q.target.closest(".track, .years")||Q.target.closest("button, a, input, select"))return;P={id:Q.pointerId,x:Q.clientX,scrollLeft:q.scrollLeft,active:!1},q.setPointerCapture(Q.pointerId),Q.preventDefault()}),q.addEventListener("pointermove",(Q)=>{if(!P||P.id!==Q.pointerId)return;let I=Q.clientX-P.x;if(!P.active&&Math.abs(I)<4)return;if(!P.active)P.active=!0,q.classList.add("is-panning"),_();q.scrollLeft=P.scrollLeft-I});function t(Q){if(!P||P.id!==Q.pointerId)return;if(P=void 0,q.classList.remove("is-panning"),q.hasPointerCapture(Q.pointerId))q.releasePointerCapture(Q.pointerId)}return q.addEventListener("pointerup",t),q.addEventListener("pointercancel",t),q.addEventListener("lostpointercapture",t),q.addEventListener("keydown",(Q)=>{if(Q.target!==q||Q.ctrlKey||Q.metaKey||Q.altKey)return;if(!["+","=","-","0"].includes(Q.key))return;if(Q.preventDefault(),Q.key==="0")r(null);else u(G*(Q.key==="-"?0.8:1.25),uq())}),J.style.minWidth="0px",new ResizeObserver(Tq).observe(q),Tq(),{setRange:r,getRange(){return V&&q.clientWidth&&Math.abs(q.scrollLeft-x)>=1?o():j},reset(){r(null)}}}var b="2010-01",E="2027-01",N=[{name:"Sam Altman",cohort:"openai-founding-team",roles:[{company:"OpenAI",start:"2015-12",end:"2027-01"}]},{name:"Elon Musk",cohort:"openai-founding-team",roles:[{company:"OpenAI",start:"2015-12",end:"2018-03",endLabel:"Feb 2018",lane:0},{company:"Tesla",start:"2010-01",startLabel:"Oct 2008",end:"2027-01",lane:1},{company:"xAI",start:"2023-03",end:"2026-02",endLabel:"Feb 2026",lane:2},{company:"SpaceX",start:"2026-02",end:"2027-01",lane:2}]},{name:"Greg Brockman",cohort:"openai-founding-team",roles:[{company:"OpenAI",start:"2015-12",end:"2027-01"}]},{name:"Ilya Sutskever",cohort:"openai-founding-team",roles:[{company:"DNNresearch",start:"2012-11",end:"2013-03",endLabel:"Mar 2013"},{company:"Google Brain",start:"2013-03",end:"2015-12",endLabel:"Nov 2015"},{company:"OpenAI",start:"2015-12",end:"2024-06",endLabel:"May 2024"},{company:"SSI",start:"2024-06",end:"2027-01"}]},{name:"Andrej Karpathy",cohort:"openai-founding-team",roles:[{company:"OpenAI",start:"2015-12",end:"2017-07",endLabel:"Jun 2017",lane:0},{company:"Tesla",start:"2017-07",startLabel:"Jun 2017",end:"2022-08",endLabel:"Jul 2022",lane:0},{company:"OpenAI",start:"2023-02",end:"2024-03",endLabel:"Feb 2024",lane:0},{company:"Eureka Labs",start:"2024-07",end:"2026-05",endLabel:"May 2026",lane:0},{company:"Anthropic",label:"Anth",start:"2026-05",end:"2027-01",lane:0}]},{name:"Durk Kingma",cohort:"openai-founding-team",roles:[{company:"OpenAI",start:"2015-12",end:"2018-07",endLabel:"2018",lane:0},{company:"Google Brain",start:"2018-07",end:"2023-04",lane:0},{company:"Google DeepMind",start:"2023-04",end:"2024-10",endLabel:"Oct 2024",lane:0},{company:"Anthropic",start:"2024-10",end:"2027-01",lane:0}]},{name:"John Schulman",cohort:"openai-founding-team",roles:[{company:"OpenAI",start:"2015-12",end:"2024-08",endLabel:"Aug 2024",lane:0},{company:"Anthropic",label:"Anth",start:"2024-08",end:"2025-02",endLabel:"Feb 2025",lane:0},{company:"Thinking Machines Lab",start:"2025-02",end:"2027-01",lane:0}]},{name:"Wojciech Zaremba",cohort:"openai-founding-team",roles:[{company:"OpenAI",start:"2015-12",end:"2026-03",endLabel:"Mar 2026",lane:0},{company:"OpenAI Foundation",label:"OAI Fdn",position:"Head of AI Resilience",start:"2026-03",end:"2027-01",lane:0}]},{name:"Yann LeCun",cohort:"meta-fair-founding-team",roles:[{company:"NYU CILVR",label:"NYU · faculty",position:"Faculty",start:"2010-01",startLabel:"2003",end:"2027-01",lane:1},{company:"Meta FAIR",label:"FAIR",start:"2013-12",end:"2026-01",endLabel:"Dec 2025",lane:0},{company:"AMI Labs",start:"2026-01",end:"2027-01",lane:0}]},{name:"Rob Fergus",cohort:"meta-fair-founding-team",roles:[{company:"NYU CILVR",label:"NYU · faculty",position:"Faculty",start:"2010-01",startLabel:"2007",end:"2027-01",lane:1},{company:"Meta FAIR",label:"FAIR",start:"2013-12",end:"2020-06",endLabel:"Jun 2020",lane:0},{company:"DeepMind",label:"DM",start:"2020-06",end:"2023-04",lane:0},{company:"Google DeepMind",label:"GDM",start:"2023-04",end:"2025-05",endLabel:"May 2025",lane:0},{company:"Meta FAIR",label:"FAIR",start:"2025-05",end:"2027-01",lane:0}]},{name:"Ashish Vaswani",cohort:"transformer-research-team",roles:[{company:"Google Brain",start:"2016-07",end:"2021-11",endLabel:"Oct 2021"},{company:"Adept",start:"2021-11",end:"2022-11",endLabel:"Nov 2022"},{company:"Essential AI",start:"2023-01",end:"2026-06",endLabel:"Jun 2026"},{company:"NVIDIA",start:"2026-06",end:"2027-01"}]},{name:"Noam Shazeer",cohort:"transformer-research-team",roles:[{company:"Google Research",start:"2010-01",startLabel:"2000",end:"2012-01",endLabel:"2012"},{company:"Google Brain",start:"2012-01",startLabel:"2012",end:"2021-11",endLabel:"Oct 2021"},{company:"Character.AI",start:"2021-11",end:"2024-08",endLabel:"Aug 2024"},{company:"Google DeepMind",start:"2024-08",end:"2026-06",endLabel:"Jun 2026"},{company:"OpenAI",label:"OAI",start:"2026-06",end:"2027-01"}]},{name:"Niki Parmar",cohort:"transformer-research-team",roles:[{company:"Google Brain",start:"2015-06",end:"2021-11",endLabel:"Nov 2021"},{company:"Adept",start:"2021-11",end:"2022-11",endLabel:"Nov 2022"},{company:"Essential AI",start:"2023-01",end:"2024-10",endLabel:"Sep 2024"},{company:"Anthropic",start:"2024-12",end:"2027-01"}]},{name:"Jakob Uszkoreit",cohort:"transformer-research-team",roles:[{company:"Google Research",start:"2010-01",startLabel:"2008",end:"2012-01",endLabel:"2012"},{company:"Google Brain",start:"2012-01",startLabel:"2012",end:"2021-01",endLabel:"2021"},{company:"Inceptive",start:"2021-01",startLabel:"2021",end:"2027-01"}]},{name:"Llion Jones",cohort:"transformer-research-team",roles:[{company:"Google Brain",start:"2015-06",end:"2023-04"},{company:"Google DeepMind",label:"GDM",start:"2023-04",end:"2023-08",endLabel:"Aug 2023"},{company:"Sakana AI",start:"2023-08",end:"2027-01"}]},{name:"Aidan Gomez",cohort:"transformer-research-team",roles:[{company:"Google Brain",label:"GB",start:"2017-06",end:"2017-09",endLabel:"2017"},{company:"Cohere",start:"2019-01",end:"2027-01"}]},{name:"Łukasz Kaiser",cohort:"transformer-research-team",roles:[{company:"CNRS",position:"Research scientist (listed appointment)",start:"2010-10",end:"2027-01",lane:1},{company:"Google Brain",start:"2013-10",end:"2021-04",endLabel:"2021"},{company:"OpenAI",start:"2021-06",end:"2026-04",endLabel:"Mar 2026"}]},{name:"Illia Polosukhin",cohort:"transformer-research-team",roles:[{company:"Google Research",start:"2014-01",end:"2017-09",endLabel:"2017"},{company:"NEAR",start:"2017-09",end:"2027-01"}]},{name:"Demis Hassabis",cohort:"deepmind-founding-team",roles:[{company:"DeepMind",start:"2010-09",end:"2023-04"},{company:"Google DeepMind",position:"CEO",start:"2023-04",end:"2026-08",endLabel:"Aug 2026"},{company:"Google DeepMind",label:"Chair",position:"Chair",start:"2026-08",end:"2027-01"},{company:"Alphabet",position:"Chief Scientist",start:"2026-08",end:"2027-01",lane:1}]},{name:"Shane Legg",cohort:"deepmind-founding-team",roles:[{company:"DeepMind",start:"2010-09",end:"2023-04"},{company:"Google DeepMind",start:"2023-04",end:"2027-01"}]},{name:"Mustafa Suleyman",cohort:"deepmind-founding-team",roles:[{company:"DeepMind",start:"2010-09",end:"2019-12",endLabel:"Dec 2019"},{company:"Google",start:"2019-12",end:"2022-01",endLabel:"Jan 2022"},{company:"Inflection AI",start:"2022-03",end:"2024-03",endLabel:"Mar 2024"},{company:"Microsoft AI",start:"2024-03",end:"2027-01"}]},{name:"Dario Amodei",cohort:"anthropic-founding-team",roles:[{company:"Baidu AI Lab",start:"2014-11",end:"2015-11",endLabel:"Oct 2015"},{company:"Google Brain",start:"2015-11",startLabel:"Nov 2015",end:"2016-08",endLabel:"Aug 2016"},{company:"OpenAI",start:"2016-08",end:"2021-01",endLabel:"Dec 2020"},{company:"Anthropic",start:"2021-01",end:"2027-01"}]},{name:"Daniela Amodei",cohort:"anthropic-founding-team",roles:[{company:"OpenAI",start:"2018-10",end:"2021-01",endLabel:"Dec 2020"},{company:"Anthropic",start:"2021-01",end:"2027-01"}]},{name:"Jack Clark",cohort:"anthropic-founding-team",roles:[{company:"OpenAI",start:"2016-09",end:"2021-01",endLabel:"Dec 2020"},{company:"Anthropic",start:"2021-01",end:"2027-01"}]},{name:"Jared Kaplan",cohort:"anthropic-founding-team",roles:[{company:"OpenAI",start:"2019-01",end:"2021-01",endLabel:"Dec 2020"},{company:"Anthropic",start:"2021-01",end:"2027-01"}]},{name:"Sam McCandlish",cohort:"anthropic-founding-team",roles:[{company:"OpenAI",start:"2018-05",end:"2021-01",endLabel:"Dec 2020"},{company:"Anthropic",start:"2021-01",end:"2027-01"}]},{name:"Tom Brown",cohort:"anthropic-founding-team",roles:[{company:"OpenAI",start:"2016-05",end:"2017-06",endLabel:"May 2017"},{company:"Google Brain",start:"2017-08",end:"2018-12",endLabel:"Nov 2018"},{company:"OpenAI",start:"2018-12",end:"2021-01",endLabel:"Dec 2020"},{company:"Anthropic",start:"2021-01",end:"2027-01"}]},{name:"Chris Olah",cohort:"anthropic-founding-team",roles:[{company:"Google Brain",start:"2016-01",startLabel:"2016",end:"2018-10",endLabel:"Sep 2018"},{company:"OpenAI",start:"2018-10",end:"2021-01",endLabel:"Dec 2020"},{company:"Anthropic",start:"2021-01",end:"2027-01"}]},{name:"Ben Mann",cohort:"anthropic-founding-team",roles:[{company:"OpenAI",start:"2018-01",end:"2021-01",endLabel:"Dec 2020"},{company:"Anthropic",start:"2021-01",end:"2027-01"}]},{name:"Mira Murati",cohort:"thinking-machines-founding-team",roles:[{company:"Leap Motion",start:"2016-01",startLabel:"2016",end:"2018-06",endLabel:"2018"},{company:"OpenAI",start:"2018-06",end:"2024-10",endLabel:"Sep 2024"},{company:"Thinking Machines Lab",start:"2025-02",end:"2027-01"}]},{name:"Barret Zoph",cohort:"thinking-machines-founding-team",roles:[{company:"Google Brain",start:"2016-01",startLabel:"2016",end:"2022-09",endLabel:"Aug 2022"},{company:"OpenAI",start:"2022-09",end:"2024-10",endLabel:"Sep 2024"},{company:"Thinking Machines Lab",label:"TML",start:"2025-02",end:"2026-01",endLabel:"Jan 2026"},{company:"OpenAI",label:"OAI",start:"2026-01",end:"2026-08",endLabel:"Aug 2026"},{company:"Google DeepMind",label:"GDM",start:"2026-08",end:"2027-01"}]},{name:"Luke Metz",cohort:"thinking-machines-founding-team",roles:[{company:"Google Brain",start:"2017-06",end:"2022-09",endLabel:"Aug 2022"},{company:"OpenAI",start:"2022-09",end:"2024-10",endLabel:"Oct 2024"},{company:"Thinking Machines Lab",label:"TML",start:"2025-02",end:"2026-01",endLabel:"Jan 2026"},{company:"OpenAI",label:"OAI",start:"2026-01",end:"2026-08",endLabel:"Aug 2026"},{company:"Meta Superintelligence Labs",label:"MSL",start:"2026-08",end:"2027-01"}]},{name:"Lilian Weng",cohort:"thinking-machines-founding-team",roles:[{company:"OpenAI",start:"2018-01",startLabel:"2018",end:"2024-12",endLabel:"Nov 2024"},{company:"Thinking Machines Lab",label:"TML",start:"2025-02",end:"2026-07",endLabel:"Jul 2026"},{company:"OpenAI",label:"OAI",start:"2026-07",end:"2027-01"}]},{name:"Andrew Tulloch",cohort:"thinking-machines-founding-team",roles:[{company:"Meta FAIR",start:"2012-01",startLabel:"2012",end:"2023-10",endLabel:"2023"},{company:"OpenAI",label:"OAI",start:"2023-10",end:"2025-01",endLabel:"2024"},{company:"Thinking Machines Lab",label:"TML",start:"2025-01",end:"2025-10",endLabel:"Oct 2025"},{company:"Meta Superintelligence Labs",label:"MSL",start:"2025-10",end:"2026-09",endLabel:"Sep 2026"},{company:"Anthropic",label:"Anth",position:"Inference and performance",start:"2026-09",startLabel:"Sep 2026 (reported)",end:"2027-01"}]},{name:"Alexandr Wang",cohort:"meta-superintelligence-leadership-team",roles:[{company:"Scale AI",start:"2016-06",startLabel:"2016",end:"2025-06",endLabel:"Jun 2025"},{company:"Meta Superintelligence Labs",start:"2025-06",end:"2027-01"}]},{name:"Shengjia Zhao",cohort:"meta-superintelligence-leadership-team",roles:[{company:"OpenAI",start:"2017-01",startLabel:"2017",end:"2025-06",endLabel:"Jun 2025"},{company:"Meta Superintelligence Labs",start:"2025-06",end:"2027-01"}]},{name:"Arthur Mensch",cohort:"mistral-founding-team",roles:[{company:"Google DeepMind",start:"2020-01",startLabel:"2020",end:"2023-04",endLabel:"Apr 2023"},{company:"Mistral",start:"2023-04",end:"2027-01"}]},{name:"Guillaume Lample",cohort:"mistral-founding-team",roles:[{company:"Meta FAIR",start:"2016-01",startLabel:"2016",end:"2023-04",endLabel:"Apr 2023"},{company:"Mistral",start:"2023-04",end:"2027-01"}]},{name:"Timothée Lacroix",cohort:"mistral-founding-team",roles:[{company:"Meta FAIR",start:"2017-01",startLabel:"2017",end:"2023-04",endLabel:"Apr 2023"},{company:"Mistral",start:"2023-04",end:"2027-01"}]},{name:"Daniel Gross",cohort:"ssi-founding-team",roles:[{company:"Cue",start:"2010-01",startLabel:"2010",end:"2013-10",endLabel:"Oct 2013"},{company:"Apple AI",start:"2013-10",end:"2017-01",endLabel:"Jan 2017"},{company:"SSI",start:"2024-06",end:"2025-07",endLabel:"Jun 2025"},{company:"Meta Superintelligence Labs",label:"MSL",start:"2025-07",end:"2027-01"}]},{name:"Daniel Levy",cohort:"ssi-founding-team",roles:[{company:"OpenAI",start:"2022-03",end:"2024-06",endLabel:"Jun 2024"},{company:"SSI",start:"2024-06",end:"2027-01"}]},{name:"Igor Babuschkin",cohort:"xai-founding-team",roles:[{company:"DeepMind",start:"2017-01",startLabel:"2017",end:"2020-11",endLabel:"Nov 2020"},{company:"OpenAI",start:"2020-11",end:"2022-04",endLabel:"Mar 2022"},{company:"DeepMind",label:"DM",start:"2022-04",end:"2023-03",endLabel:"Feb 2023"},{company:"xAI",start:"2023-03",end:"2025-09",endLabel:"Aug 2025"},{company:"River AI",start:"2026-04",startLabel:"Apr 2026",end:"2027-01"}]},{name:"Manuel Kroiss",cohort:"xai-founding-team",roles:[{company:"DeepMind",start:"2019-01",startLabel:"by 2019",end:"2023-03",endLabel:"Feb 2023"},{company:"xAI",start:"2023-03",end:"2026-04",endLabel:"Mar 2026"},{company:"Epochal",label:"Ep",position:"Founding team",start:"2026-11",startLabel:"by Nov 2026",end:"2027-01"}]},{name:"Yuhuai (Tony) Wu",cohort:"xai-founding-team",roles:[{company:"Google Research",label:"Google",start:"2019-01",startLabel:"2019",end:"2023-03",endLabel:"Feb 2023"},{company:"xAI",start:"2023-03",end:"2026-03",endLabel:"Feb 2026"}]},{name:"Christian Szegedy",cohort:"xai-founding-team",roles:[{company:"Google Research",label:"Google",start:"2010-01",startLabel:"2010",end:"2023-03",endLabel:"Feb 2023"},{company:"xAI",start:"2023-03",end:"2025-03",endLabel:"Feb 2025"},{company:"Morph Labs",label:"Morph",start:"2025-06",end:"2025-09",endLabel:"Aug 2025"},{company:"Math Inc",start:"2025-09",end:"2027-01"}]},{name:"Jimmy Ba",cohort:"xai-founding-team",roles:[{company:"U of T ML",label:"U of T · faculty",position:"Faculty",start:"2018-07",startLabel:"2018",end:"2027-01",lane:1},{company:"xAI",start:"2023-03",end:"2026-03",endLabel:"Feb 2026",lane:0}]},{name:"Toby Pohlen",cohort:"xai-founding-team",roles:[{company:"DeepMind",start:"2017-01",startLabel:"2017",end:"2023-04",endLabel:"Apr 2023"},{company:"Google DeepMind",label:"GDM",start:"2023-04",end:"2023-06",endLabel:"Jun 2023"},{company:"xAI",start:"2023-06",end:"2026-03",endLabel:"Feb 2026"}]},{name:"Ross Nordeen",cohort:"xai-founding-team",roles:[{company:"Tesla",start:"2019-07",startLabel:"2019",end:"2023-03",endLabel:"Feb 2023"},{company:"xAI",start:"2023-03",end:"2026-04",endLabel:"Mar 2026"},{company:"Anthropic",label:"Anth",position:"Compute",start:"2026-05",end:"2027-01"}]},{name:"Kyle Kosic",cohort:"xai-founding-team",roles:[{company:"OpenAI",start:"2021-01",startLabel:"2021",end:"2023-05",endLabel:"Apr 2023"},{company:"xAI",start:"2023-05",end:"2024-07",endLabel:"Jun 2024"},{company:"OpenAI",start:"2024-07",end:"2025-12",endLabel:"Nov 2025"},{company:"Project Prometheus",label:"Prometheus",start:"2026-04",startLabel:"by Apr 2026",end:"2026-08",endLabel:"by Aug 2026"},{company:"River AI",label:"River",start:"2026-08",startLabel:"by Aug 2026",end:"2027-01"}]},{name:"Greg Yang",cohort:"xai-founding-team",roles:[{company:"Microsoft Research",label:"MSR",start:"2018-01",startLabel:"2018",end:"2023-03",endLabel:"Feb 2023"},{company:"xAI",start:"2023-03",end:"2026-02",endLabel:"Jan 2026"}]},{name:"Guodong Zhang",cohort:"xai-founding-team",roles:[{company:"DeepMind",start:"2022-08",end:"2023-03",endLabel:"Feb 2023"},{company:"xAI",start:"2023-03",end:"2026-04",endLabel:"Mar 2026"},{company:"Epochal",label:"Ep",position:"Co-founder and CEO",start:"2026-11",startLabel:"by Nov 2026",end:"2027-01"}]},{name:"Zihang Dai",cohort:"xai-founding-team",roles:[{company:"Google Brain",start:"2020-06",startLabel:"2020",end:"2023-03",endLabel:"Feb 2023"},{company:"xAI",start:"2023-03",end:"2026-04",endLabel:"Mar 2026"},{company:"Epochal",label:"Ep",position:"Founding member",start:"2026-09",startLabel:"Sep 2026 (reported)",end:"2027-01"}]}],Eq={Adept:"#806de0",Alphabet:"#4f8df0","AMI Labs":"#b65d84",Anthropic:"#c86742","Apple AI":"#777c84","Baidu AI Lab":"#3976c5","Character.AI":"#5f9064",CNRS:"#356d9e",Cohere:"#5067c6",Cue:"#8b6b45",DeepMind:"#4788e8",DNNresearch:"#6d7784",Epochal:"#9670ca","Eureka Labs":"#bd7a16","Essential AI":"#319181",Google:"#4f8df0","Google Brain":"#4f8df0","Google DeepMind":"#4788e8","Google Research":"#4f8df0",Inceptive:"#b75382","Inflection AI":"#8773c4","Leap Motion":"#2d9587","Meta FAIR":"#2876d2","Meta Superintelligence Labs":"#316fd1","Microsoft AI":"#4290c3","Microsoft Research":"#4290c3",Mistral:"#d46b3e","Math Inc":"#a16440","Morph Labs":"#5977b9",NEAR:"#24a08e",NVIDIA:"#69a441","NYU CILVR":"#7555a5",OpenAI:"#454d50","OpenAI Foundation":"#35766d","Project Prometheus":"#b45349","River AI":"#2f8e84","Sakana AI":"#2c7cba","Scale AI":"#397f89",SpaceX:"#3d6c93",SSI:"#8665cb",Tesla:"#db3942","Thinking Machines Lab":"#c44d70","U of T ML":"#397bbb",xAI:"#5f686e"};function Z(q){let[J,K]=q.split("-").map(Number);return J*12+(K??1)-1}var y=Z(b),d=Z(E),Oq=d-y;function Lq(q=b){let J=Math.floor(Z(q)/12),K=Math.floor((d-1)/12);return Array.from({length:K-J+1},(_,$)=>J+$)}function Bq(q,J=!1){if(!/^\d{4}(?:-(?:0[1-9]|1[0-2]))?$/.test(q??""))return null;return Z(q)+(J?q.length===4?12:1:0)}function e(q){let J=q.searchParams.get("from"),K=q.searchParams.get("to");if(J===null&&K===null)return null;let _=J===null?y:Bq(J),$=K===null||K==="latest"?d:Bq(K,!0);if(_===null||$===null)return null;let Y=Math.max(y,_),G=Math.min(d,$);if(Y>=G)return null;return{start:(Y-y)/Oq,end:(G-y)/Oq}}var m="Where are they now?",Fq="https://elh.github.io/watn/",qq="2026-12-25",Jq="December 25, 2026",mq=`${qq}-cohort-windows`,c=[["anthropic-founding-team","Anthropic co-founders","Anthropic co-founder","Anthropic founding team"],["deepmind-founding-team","DeepMind co-founders","DeepMind co-founder","DeepMind founding team"],["meta-fair-founding-team","Meta FAIR co-founders","Meta FAIR co-founder","Meta FAIR founding team"],["meta-superintelligence-leadership-team","Meta Superintelligence Labs leadership","Meta Superintelligence Labs leadership","Meta Superintelligence Labs leadership team"],["mistral-founding-team","Mistral co-founders","Mistral co-founder","Mistral founding team"],["openai-founding-team","OpenAI co-founders","OpenAI co-founder","OpenAI founding team"],["ssi-founding-team","SSI co-founders","SSI co-founder","SSI founding team"],["thinking-machines-founding-team","Thinking Machines Lab founding team","Thinking Machines Lab founding team"],["transformer-research-team","Transformer paper authors","Google Brain · Transformer co-author","Transformer research team"],["xai-founding-team","xAI founding team","xAI founding team"]].map(([q,J,K,..._])=>({id:q,label:J,legacy:K,aliases:_})),z={org:"",current:"",cohort:""},R=new Map(c.map((q)=>[q.id,q]));function Kq(q,J){return(!J.cohort||q.cohort===J.cohort)&&(!J.org||q.roles.some((K)=>K.company===J.org))&&(!J.current||q.roles.some((K)=>K.company===J.current&&K.end===E))}function h(q){let J=R.get(q.cohort)?.label,K=J?[J]:[];if(q.org&&q.org!==q.current)K.push(`Have ever been at ${q.org}`);if(q.current)K.push(`Currently at ${q.current}`);return K.join(" · ")||"A timeline of AI leaders’ careers."}function hq(q){return R.has(q)?`cohorts/${q}/`:""}var cq=new Set(N.flatMap((q)=>q.roles.map((J)=>J.company))),vq=new Set(N.flatMap((q)=>q.roles.filter((J)=>J.end===E).map((J)=>J.company)));function Qq(q){let J=q.pathname.match(/\/cohorts\/([^/]+)(?:\/(?:index\.html)?)?$/)?.[1],K=q.searchParams.get("cohort")??J??"",_=c.find(({id:G,label:V,legacy:X,aliases:U})=>[G,V,X,...U].includes(K))?.id??"",$=q.searchParams.get("org")??"",Y=q.searchParams.get("current")??"";return{org:cq.has($)?$:"",current:vq.has(Y)?Y:"",cohort:_}}function Cq(q=z){let J=Object.values(q).some(Boolean),K=q.cohort||"thinking-machines-founding-team",_=N.filter(($)=>Kq($,q)).length;return{title:J?`${h(q)} — ${m}`:m,description:`${J?`${h(q)}. `:"Explore AI leaders’ career timelines. "}${_} ${_===1?"person":"people"} tracked across AI labs, companies, and universities. Updated ${Jq}.`,url:new URL(hq(q.cohort),Fq).href,image:new URL(`og/${K}.png?v=${mq}`,Fq).href,imageAlt:`Career timeline preview: ${R.get(K).label}`}}function O(q){return String(q).replace(/[&<>"']/g,(J)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[J])}var pq=new Set(["Wojciech Zaremba","Łukasz Kaiser","Andrew Tulloch","Manuel Kroiss","Ross Nordeen","Guodong Zhang","Zihang Dai"]),H=!0,kq=(q,J)=>(!H||pq.has(q.name))&&Kq(q,J);function zq(q){return new Intl.DateTimeFormat("en",{month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(`${q}-01T00:00:00Z`))}var w=Z(b),C=Z(E)-w,sq=Lq().map((q)=>({year:q,offset:(Z(`${q}-01`)-w)/C*100}));function Mq(q=!1){return sq.map(({year:J,offset:K})=>`<span class="year-tick${q?" year-label":""}" style="left: ${K}%">${q?J:""}</span>`).join("")}var aq=Array.from({length:C},(q,J)=>{let K=(w+J)%12;if(K===0)return"";let _=new Intl.DateTimeFormat("en",{month:"short",timeZone:"UTC"}).format(new Date(Date.UTC(2000,K,1))),$=String(Math.floor((w+J)/12)).slice(-2);return`<span class="month-label${K%3===0?" quarter-label":""}" style="left: ${J/C*100}%">${_} ’${$}</span>`}).join("");function Rq(q){let J=`${q.startLabel??zq(q.start)} – ${q.end===E?"present":q.endLabel??zq(q.end)}`;return[q.company,q.position,J].filter(Boolean).join(" · ")}function lq(q,J){let K=Z(q.start)-w,_=Z(q.end)-Z(q.start);return`
+    <button type="button"
+      class="role${_<=7?" role-compact":""}"
+      style="--start: ${K/C*100}%; --span: ${_/C*100}%; --lane: ${q.lane??0}; --color: ${Eq[q.company]}"
+      data-person="${J}"
+      data-company="${O(q.company)}" data-current="${q.end===E}"
+      aria-label="${O(Rq(q))}" title="${O(Rq(q))}" aria-pressed="false"
+    ><span class="role-label">${O(H?q.company:q.label??q.company)}</span></button>`}function nq(q,J){return`
+    <div class="person-row" style="--lanes: ${Math.max(...q.roles.map((_)=>_.lane??0))+1}">
+      <div class="person-name">
+        <span class="person-name-primary">${O(q.name)}</span>
+        <button class="person-association" type="button" data-cohort="${q.cohort}" aria-pressed="false" title="Filter by ${O(R.get(q.cohort).label)}">${O(R.get(q.cohort).label)}</button>
+      </div>
+      <div class="track">${Mq()}${q.roles.map((_)=>lq(_,J)).join("")}</div>
+    </div>`}var Gq=new Map,Vq=new Map,Yq=new Map;N.forEach((q)=>{let J=new Set(q.roles.map((_)=>_.company)),K=new Set(q.roles.filter((_)=>_.end===E).map((_)=>_.company));for(let _ of J)Gq.set(_,(Gq.get(_)??0)+1);for(let _ of K)Vq.set(_,(Vq.get(_)??0)+1);Yq.set(q.cohort,(Yq.get(q.cohort)??0)+1)});var Sq=(q)=>[...q].sort(([J],[K])=>J.localeCompare(K)).map(([J,K])=>({value:J,label:J,count:K})),xq=[{key:"cohort",id:"cohort-filter",label:"Cohort",all:"All cohorts",options:c.map(({id:q,label:J})=>({value:q,label:J,count:Yq.get(q)??0}))},{key:"org",id:"organization-filter",label:"Organization · any time",all:"All organizations",options:Sq(Gq)},{key:"current",id:"current-organization-filter",label:"Current organization",all:"All current organizations",options:Sq(Vq)}],iq='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m10 13 4-4m-6 6-1 1a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m0 4 1-1a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0" transform="translate(2 1)"/></svg>',oq='<svg class="filter-icon filter-chevron" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="m3 5 4 4 4-4"/></svg>',rq='<svg class="filter-icon" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="m4 4 6 6m0-6-6 6"/></svg>';document.querySelector("#app").innerHTML=`
+  <header class="page-header">
+    <div class="heading-row">
+      <h1>${m}</h1>
+      <button id="toggle-rows" type="button" aria-pressed="true">Show all 52</button><button hidden class="copy-link" id="copy-link" type="button">${iq}<span>Copy link</span></button>
+    </div>
+    <p class="view-heading" id="view-heading" hidden></p>
+    <div class="page-meta">
+      <p class="view-summary"><span id="result-count" role="status" aria-live="polite" aria-atomic="true"></span><span class="meta-separator" aria-hidden="true">·</span><time datetime="${qq}">Updated ${Jq}</time></p>
+    </div>
+    <span id="share-status" class="sr-only" role="status"></span>
+    <div class="copy-fallback" id="copy-fallback" hidden>
+      <label for="share-url">Copy this link</label><input id="share-url" type="text" readonly><button type="button" class="text-button" id="close-copy-fallback">Done</button>
+    </div>
+  </header>
+  <div class="filter-toolbar">
+    <div class="filters">
+      ${xq.map(({key:q,id:J,label:K,all:_,options:$})=>`
+        <div class="filter-control" data-filter="${q}">
+          <label for="${J}">${K}</label>
+          <div class="filter-input">
+            <select id="${J}"><option value="">${_}</option>${$.map(({value:Y,label:G,count:V})=>`<option value="${O(Y)}">${O(G)} (${V})</option>`).join("")}</select>
+            ${oq}
+            <button class="clear-filter" type="button" aria-label="Clear ${q==="org"?"organization":q==="current"?"current organization":"cohort"} filter" disabled>${rq}</button>
+          </div>
+        </div>`).join("")}
+    </div>
+    <button class="text-button reset-filters" type="button" id="reset-filters" hidden>Clear all</button>
+  </div>
+  <div class="timeline-tools">
+    <button class="text-button reset-zoom" type="button" id="reset-zoom" hidden>Reset zoom</button>
+    <button class="text-button jump-latest" type="button" id="jump-latest">Latest roles <span aria-hidden="true">→</span></button>
+  </div>
+  <span class="sr-only" id="timeline-keyboard-help">With the timeline focused, press + or - to zoom, 0 to reset, and arrow keys to scroll.</span>
+  <div class="timeline-scroll" role="region" aria-label="AI leaders’ career timeline" aria-describedby="timeline-keyboard-help" tabindex="0">
+    <div class="timeline">
+      <div class="timeline-header"><div class="header-gutter"></div><div class="years">${Mq(!0)}${aq}</div></div>
+      ${N.map(nq).join("")}
+    </div>
+  </div>
+  <div class="empty-state" id="empty-state" hidden>
+    <p>No people match these filters.</p>
+    <p class="empty-description">Try clearing a filter to broaden this view.</p>
+    <button class="text-button" type="button" id="empty-reset">Reset filters</button>
+  </div>
+
+`;var Dq=xq.map((q)=>{let J=document.querySelector(`[data-filter="${q.key}"]`);return{...q,container:J,select:J.querySelector("select"),clear:J.querySelector(".clear-filter")}}),p=document.querySelector(".timeline"),A=document.querySelector(".timeline-scroll"),a=[...document.querySelectorAll(".role")],tq=[...document.querySelectorAll(".person-row")],bq=[...document.querySelectorAll(".person-association")],_q=document.querySelector("#view-heading"),eq=document.querySelector("#result-count"),yq=document.querySelector("#reset-filters"),qJ=document.querySelector("#empty-state"),S=document.querySelector("#copy-link"),s=document.querySelector("#share-status"),l=document.querySelector("#copy-fallback"),v=document.querySelector("#jump-latest"),JJ=document.querySelector(".timeline-tools"),Pq=document.querySelector("#reset-zoom"),KJ=[...document.querySelectorAll(".year-label")],D=Qq(new URL(window.location.href)),fq=e(new URL("https://example.org/?from=2025")),W=fq,Wq,Uq,f=0;function M(){p.classList.remove("is-highlighting"),a.forEach((q)=>q.classList.remove("is-highlight"))}function wq(q){p.classList.add("is-highlighting"),a.forEach((J)=>J.classList.toggle("is-highlight",q(J)))}function Xq(){}function QJ(){let q=Cq(D);document.title=q.title;for(let[J,K]of[['meta[name="description"]',q.description],['meta[property="og:title"]',q.title],['meta[property="og:description"]',q.description],['meta[property="og:url"]',q.url],['meta[property="og:image"]',q.image],['meta[property="og:image:alt"]',q.imageAlt],['meta[name="twitter:title"]',q.title],['meta[name="twitter:description"]',q.description],['meta[name="twitter:image"]',q.image],['meta[name="twitter:image:alt"]',q.imageAlt]])document.querySelector(J)?.setAttribute("content",K);document.querySelector('link[rel="canonical"]')?.setAttribute("href",q.url)}function Aq(){let q=A.scrollWidth>A.clientWidth+2;v.hidden=!q||A.hidden,JJ.hidden=A.hidden||v.hidden&&Pq.hidden;let J=A.scrollLeft+A.clientWidth>=A.scrollWidth-2;v.disabled=J}function F({replace:q=!1}={}){M(),f+=1,clearTimeout(Uq),S.querySelector("span").textContent="Copy link",s.textContent="",l.hidden=!0;for(let{key:_,container:$,select:Y,clear:G,options:V}of Dq)Y.value=D[_],$.classList.toggle("is-active",Boolean(D[_])),G.disabled=!D[_],V.forEach(({value:X,label:U},P)=>{let L={...D,[_]:X},T=N.filter((j)=>kq(j,L)).length;Y.options[P+1].hidden=H&&!T&&X!==D[_],Y.options[P+1].textContent=`${U} (${T})`});let J=0;tq.forEach((_,$)=>{if(_.hidden=!kq(N[$],D),!_.hidden)J+=1}),a.forEach((_)=>{let $=_.dataset.current==="true"?"current":"org",Y=_.dataset.company===D[$];_.classList.toggle("is-selected",Y),_.setAttribute("aria-pressed",String(Y))}),bq.forEach((_)=>_.setAttribute("aria-pressed",String(_.dataset.cohort===D.cohort)));let K=Object.values(D).filter(Boolean).length;_q.textContent=[H?"7 profiles updated since September 10":"",K>0?h(D):""].filter(Boolean).join(" · "),_q.hidden=!H&&K===0,_q.classList.toggle("is-filtered",K>0),eq.textContent=K||H?`${J} of ${N.length} people tracked`:`${J} ${J===1?"person":"people"} tracked`,yq.hidden=K===0,qJ.hidden=J!==0,A.hidden=J===0,Xq(q),QJ(),Aq()}function gq(){D={...z},F(),Dq[0].select.focus()}for(let{key:q,select:J,clear:K}of Dq)J.addEventListener("change",()=>{D[q]=J.value,F()}),K.addEventListener("click",()=>{D[q]="",F(),J.focus()});yq.addEventListener("click",gq);document.querySelector("#empty-reset").addEventListener("click",gq);window.addEventListener("popstate",()=>{D=Qq(new URL(window.location.href)),W=e(new URL(window.location.href)),n.setRange(W),F({replace:!0})});for(let q of bq){let J=()=>wq((K)=>N[Number(K.dataset.person)].cohort===q.dataset.cohort);q.addEventListener("pointerenter",(K)=>{if(K.pointerType!=="touch")J()}),q.addEventListener("pointerleave",M),q.addEventListener("blur",M),q.addEventListener("focus",J),q.addEventListener("click",()=>{D={...z,cohort:q.dataset.cohort},F()})}for(let q of a){let J=()=>wq((K)=>K.dataset.company===q.dataset.company);q.addEventListener("pointerenter",(K)=>{if(K.pointerType!=="touch")J()}),q.addEventListener("pointerleave",M),q.addEventListener("focus",J),q.addEventListener("blur",M),q.addEventListener("click",()=>{let K=q.dataset.current==="true"?"current":"org";D={...z,[K]:q.dataset.company},F()})}A.addEventListener("scroll",Aq,{passive:!0});var n=Hq({viewport:A,timeline:p,onPanStart:M,initialRange:W,totalMonths:C,onChange:({trackWidth:q,range:J})=>{if(J!==W)f+=1,clearTimeout(Uq),S.querySelector("span").textContent="Copy link",s.textContent="",l.hidden=!0;W=J,Pq.hidden=!J;let K=q/C,_=Math.max(1,Math.ceil(40/(K*12)));KJ.forEach(($,Y)=>{$.hidden=Y%_!==0}),p.dataset.detail=K>=56?"months":K>=18?"quarters":"years",Aq(),clearTimeout(Wq),Wq=setTimeout(()=>Xq(!0),200)}});Pq.addEventListener("click",()=>{n.reset(),A.focus({preventScroll:!0})});v.addEventListener("click",()=>{A.scrollTo({left:A.scrollWidth,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})});S.addEventListener("click",async()=>{W=n.getRange(),Xq(!0);let q=window.location.href,J=f;try{if(await navigator.clipboard.writeText(q),J!==f)return;S.querySelector("span").textContent="Copied",s.textContent="Link copied",Uq=setTimeout(()=>{S.querySelector("span").textContent="Copy link"},2000)}catch{if(J!==f)return;l.hidden=!1;let K=document.querySelector("#share-url");K.value=q,K.focus(),K.select(),s.textContent="Select and copy the link below."}});document.querySelector("#close-copy-fallback").addEventListener("click",()=>{l.hidden=!0,S.focus()});F({replace:!0});var $q=document.querySelector("#toggle-rows");$q.addEventListener("click",()=>{H=!H,$q.setAttribute("aria-pressed",String(H)),$q.textContent=H?"Show all 52":"Show 7 updates",D={...z},F(),n.setRange(H?fq:null)});})();
+</script></body>
+</html>

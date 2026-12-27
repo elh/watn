@@ -1,4 +1,5 @@
 import { people, companyColors, timelineEnd } from "../src/data.js";
+import { monthNumber, timelineYears } from "../src/timeline-range.js";
 import {
   escapeHtml,
   matchesFilters,
@@ -9,10 +10,6 @@ import {
 } from "../src/views.js";
 import { previewWindows } from "./preview-windows.js";
 
-const monthNumber = (date) => {
-  const [year, month] = date.split("-").map(Number);
-  return year * 12 + month - 1;
-};
 export function previewSvg(filters) {
   const window = previewWindows[filters.cohort];
   if (!window) throw new Error(`Missing preview window: ${filters.cohort}`);
@@ -33,13 +30,7 @@ export function previewSvg(filters) {
     chartBottom += height;
     return { person, top, height };
   });
-  const years = Array.from(
-    {
-      length:
-        Number(timelineEnd.slice(0, 4)) - Number(window.start.slice(0, 4)) + 1,
-    },
-    (_, index) => Number(window.start.slice(0, 4)) + index,
-  );
+  const years = timelineYears(window.start);
   const quarterTicks =
     chartWidth / months >= 14
       ? Array.from({ length: months }, (_, month) => month)

@@ -1,9 +1,9 @@
 export const timelineStart = "2010-01";
-export const timelineEnd = "2026-10";
+export const timelineEnd = "2027-01";
 
 // `end` is an exclusive month boundary used to size bars. Display labels preserve
 // the published transition month (or year when no reliable month is public).
-// Latest news review and source notes: docs/data-audit-2026-09-10.md.
+// Latest news review and source notes: docs/data-audit-2026-12-25.md.
 export const people = [
   {
     name: "Sam Altman",
@@ -185,6 +185,15 @@ export const people = [
       {
         company: "OpenAI",
         start: "2015-12",
+        end: "2026-03",
+        endLabel: "Mar 2026",
+        lane: 0,
+      },
+      {
+        company: "OpenAI Foundation",
+        label: "OAI Fdn",
+        position: "Head of AI Resilience",
+        start: "2026-03",
         end: timelineEnd,
         lane: 0,
       },
@@ -416,12 +425,24 @@ export const people = [
     cohort: "transformer-research-team",
     roles: [
       {
+        company: "CNRS",
+        position: "Research scientist (listed appointment)",
+        start: "2010-10",
+        end: timelineEnd,
+        lane: 1,
+      },
+      {
         company: "Google Brain",
         start: "2013-10",
         end: "2021-04",
         endLabel: "2021",
       },
-      { company: "OpenAI", start: "2021-04", end: timelineEnd },
+      {
+        company: "OpenAI",
+        start: "2021-06",
+        end: "2026-04",
+        endLabel: "Mar 2026",
+      },
     ],
   },
   {
@@ -804,6 +825,7 @@ export const people = [
       {
         company: "Anthropic",
         label: "Anth",
+        position: "Inference and performance",
         start: "2026-09",
         startLabel: "Sep 2026 (reported)",
         end: timelineEnd,
@@ -987,6 +1009,14 @@ export const people = [
         end: "2026-04",
         endLabel: "Mar 2026",
       },
+      {
+        company: "Epochal",
+        label: "Ep",
+        position: "Founding team",
+        start: "2026-11",
+        startLabel: "by Nov 2026",
+        end: timelineEnd,
+      },
     ],
   },
   {
@@ -1106,6 +1136,13 @@ export const people = [
         end: "2026-04",
         endLabel: "Mar 2026",
       },
+      {
+        company: "Anthropic",
+        label: "Anth",
+        position: "Compute",
+        start: "2026-05",
+        end: timelineEnd,
+      },
     ],
   },
   {
@@ -1184,6 +1221,14 @@ export const people = [
         end: "2026-04",
         endLabel: "Mar 2026",
       },
+      {
+        company: "Epochal",
+        label: "Ep",
+        position: "Co-founder and CEO",
+        start: "2026-11",
+        startLabel: "by Nov 2026",
+        end: timelineEnd,
+      },
     ],
   },
   {
@@ -1203,6 +1248,14 @@ export const people = [
         end: "2026-04",
         endLabel: "Mar 2026",
       },
+      {
+        company: "Epochal",
+        label: "Ep",
+        position: "Founding member",
+        start: "2026-09",
+        startLabel: "Sep 2026 (reported)",
+        end: timelineEnd,
+      },
     ],
   },
 ];
@@ -1215,10 +1268,12 @@ export const companyColors = {
   "Apple AI": "#777c84",
   "Baidu AI Lab": "#3976c5",
   "Character.AI": "#5f9064",
+  CNRS: "#356d9e",
   Cohere: "#5067c6",
   Cue: "#8b6b45",
   DeepMind: "#4788e8",
   DNNresearch: "#6d7784",
+  Epochal: "#9670ca",
   "Eureka Labs": "#bd7a16",
   "Essential AI": "#319181",
   Google: "#4f8df0",
@@ -1239,6 +1294,7 @@ export const companyColors = {
   NVIDIA: "#69a441",
   "NYU CILVR": "#7555a5",
   OpenAI: "#454d50",
+  "OpenAI Foundation": "#35766d",
   "Project Prometheus": "#b45349",
   "River AI": "#2f8e84",
   "Sakana AI": "#2c7cba",

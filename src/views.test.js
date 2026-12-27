@@ -88,6 +88,30 @@ describe("shareable views", () => {
 });
 
 describe("filter meaning and headings", () => {
+  test("new affiliations preserve former employers and founding cohorts", () => {
+    const names = (org, current, cohort) =>
+      people
+        .filter((person) => matchesFilters(person, { org, current, cohort }))
+        .map(({ name }) => name);
+    expect(names("xAI", "Epochal", "xai-founding-team")).toEqual([
+      "Manuel Kroiss",
+      "Guodong Zhang",
+      "Zihang Dai",
+    ]);
+    expect(names("xAI", "Anthropic", "xai-founding-team")).toEqual([
+      "Ross Nordeen",
+    ]);
+    expect(names("OpenAI", "CNRS", "transformer-research-team")).toEqual([
+      "Łukasz Kaiser",
+    ]);
+    expect(names("OpenAI", "OpenAI Foundation", "openai-founding-team")).toEqual([
+      "Wojciech Zaremba",
+    ]);
+    const current = names("", "OpenAI", "");
+    expect(current).not.toContain("Łukasz Kaiser");
+    expect(current).not.toContain("Wojciech Zaremba");
+  });
+
   test("organization, current organization, and cohort intersect", () => {
     const state = {
       org: "OpenAI",

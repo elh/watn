@@ -2,8 +2,8 @@ import { people, timelineEnd } from "./data.js";
 
 export const siteName = "Where are they now?";
 export const siteUrl = "https://elh.github.io/watn/";
-export const updatedAt = "2026-09-10";
-export const updatedLabel = "September 10, 2026";
+export const updatedAt = "2026-12-25";
+export const updatedLabel = "December 25, 2026";
 export const previewVersion = `${updatedAt}-cohort-windows`;
 
 export const cohorts = [

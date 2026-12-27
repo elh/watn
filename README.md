@@ -1,9 +1,9 @@
 # watn
 A timeline of AI leaders’ musical chairs.
 
-Updated September 10th, 2026.
+Updated December 25, 2026.
 
-[Latest data audit and sources](docs/data-audit-2026-09-10.md).
+[Latest data audit and sources](docs/data-audit-2026-12-25.md).
 
 Link to a time range with `?from=2023` (January 2023 through the latest data).
 Add `&to=2024` for a fixed range ending in December 2024, or use month precision

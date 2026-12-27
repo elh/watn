@@ -1,6 +1,11 @@
 import "./style.css";
 import { setupTimelineNavigation } from "./timeline-navigation.js";
-import { monthNumber, readTimeRange, timeRangeUrl } from "./timeline-range.js";
+import {
+  monthNumber,
+  readTimeRange,
+  timelineYears,
+  timeRangeUrl,
+} from "./timeline-range.js";
 import { people, companyColors, timelineStart, timelineEnd } from "./data.js";
 import {
   cohorts,
@@ -27,19 +32,10 @@ function formatMonth(date) {
 
 const startMonth = monthNumber(timelineStart);
 const totalMonths = monthNumber(timelineEnd) - startMonth;
-const yearTicks = Array.from(
-  {
-    length:
-      Number(timelineEnd.slice(0, 4)) - Number(timelineStart.slice(0, 4)) + 1,
-  },
-  (_, index) => {
-    const year = Number(timelineStart.slice(0, 4)) + index;
-    return {
-      year,
-      offset: ((monthNumber(`${year}-01`) - startMonth) / totalMonths) * 100,
-    };
-  },
-);
+const yearTicks = timelineYears().map((year) => ({
+  year,
+  offset: ((monthNumber(`${year}-01`) - startMonth) / totalMonths) * 100,
+}));
 
 function tickMarkup(labels = false) {
   return yearTicks
